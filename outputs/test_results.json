@@ -1,0 +1,43 @@
+{
+  "configuration": {
+    "text_strategy": "body_only",
+    "embedding_strategy": "bag_of_words",
+    "classifier_strategy": "logistic_regression",
+    "max_features": 50000,
+    "ngram_range": [
+      1,
+      1
+    ],
+    "alpha": 1.0,
+    "max_iter": 1000,
+    "class_weight": null,
+    "random_state": 42
+  },
+  "training_articles": 17675,
+  "test_articles": 3788,
+  "test_class_counts": {
+    "real": 3179,
+    "fake": 609
+  },
+  "metrics": {
+    "accuracy": 0.9981520591341078,
+    "macro_f1": 0.9965827496905388,
+    "fake_precision": 0.9918300653594772,
+    "fake_recall": 0.9967159277504105,
+    "majority_baseline_accuracy": 0.8392291446673706
+  },
+  "confusion_matrix_label_order": [
+    "fake",
+    "real"
+  ],
+  "confusion_matrix_rows_actual_columns_predicted": [
+    [
+      607,
+      2
+    ],
+    [
+      5,
+      3174
+    ]
+  ]
+}

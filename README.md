@@ -111,3 +111,32 @@ such as smoothing, regularization and class weights belong on the child classes.
 Defaults use no class balancing; logistic regression and linear SVM also accept
 `class_weight="balanced"` when instantiated directly. All current embedding
 strategies produce nonnegative features suitable for Multinomial Naive Bayes.
+
+## Plot the selected model's confusion matrix
+
+```sh
+uv run python scripts/confusion_matrix.py
+```
+
+Edit the three strategies directly in the script. Defaults are body-only text,
+Bag of Words, and logistic regression. The encoder and model fit on training
+data only; predictions use validation data. `ConfusionMatrixPlotter` saves the
+chart under `outputs/plots/validation_confusion_matrix.png`. Rows show actual
+labels and columns show predictions, both in fake/real order. The test set is
+not loaded.
+
+## Final test evaluation
+
+The selected configuration is body-only text, Bag of Words (50,000 vocabulary
+terms, individual words), and logistic regression (alpha=1, max_iter=1000,
+no class balancing, random_state=42). It was selected using validation results.
+
+```sh
+uv run python scripts/evaluate_test.py
+```
+
+This fits the frozen configuration on the original training split only and
+evaluates the test split. It writes metrics and configuration to
+`outputs/test_results.json` and a confusion matrix to
+`outputs/plots/test_confusion_matrix.png`. Do not use these test results for
+further tuning or model selection.
