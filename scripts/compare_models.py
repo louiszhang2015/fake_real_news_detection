@@ -16,7 +16,7 @@ from src.ml.data_embedding import DataEmbedding, DataEmbeddingFactory, Embedding
 from src.ml.load_data import DataLoader, TextStrategy
 
 data_dir: Path = PROJECT_ROOT / "data" / "processed"
-text_strategy: TextStrategy = TextStrategy.BODY_ONLY  # Or COMBINE.
+text_strategy: TextStrategy = TextStrategy.COMBINE  # Or BODY_ONLY.
 
 train_texts: list[str]
 train_labels: list[str]

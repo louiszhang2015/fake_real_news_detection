@@ -28,6 +28,7 @@ class DatasetSplitter:
         train: list[Article]
         held_out: list[Article]
         # Reserve 30% first; fit features and models only on the remaining 70%.
+        # stratify preserves approximately same label proportions in each set
         train, held_out = cast(
             list[list[Article]],
             train_test_split(

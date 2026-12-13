@@ -20,9 +20,9 @@ data_dir: Path = PROJECT_ROOT / "data" / "processed"
 output_dir: Path = PROJECT_ROOT / "outputs"
 
 # Frozen using validation results. Do not change these based on test performance.
-text_strategy: TextStrategy = TextStrategy.BODY_ONLY
+text_strategy: TextStrategy = TextStrategy.COMBINE
 embedding_strategy: EmbeddingStrategy = EmbeddingStrategy.BAG_OF_WORDS
-classifier_strategy: ClassifierStrategy = ClassifierStrategy.LOGISTIC_REGRESSION
+classifier_strategy: ClassifierStrategy = ClassifierStrategy.LINEAR_SVM
 
 train_texts: list[str]
 train_labels: list[str]
@@ -62,8 +62,9 @@ results: dict[str, object] = {
         "classifier_strategy": classifier_strategy.value,
         "max_features": 50_000,
         "ngram_range": [1, 1],
-        "alpha": 1.0,
-        "max_iter": 1000,
+        "C": 1.0,
+        "max_iter": 10_000,
+        "dual": True,
         "class_weight": None,
         "random_state": 42,
     },
@@ -81,7 +82,7 @@ plot_path: Path = ConfusionMatrixPlotter.plot(
     test_labels,
     predictions,
     output_dir / "plots" / "test_confusion_matrix.png",
-    title="Test confusion matrix: logistic regression\nBag of Words | body only",
+    title="Test confusion matrix: linear SVM\nBag of Words | title + body",
 )
 print(report)
 print(f"Saved plot: {plot_path}")
