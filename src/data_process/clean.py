@@ -28,7 +28,7 @@ class DataCleaner:
     @classmethod
     def normalize(cls, value: str) -> str:
         """Normalize identity checks without altering saved text or punctuation.
-        
+
         It normalizes a string so that visually or logically equivalent text compares as equal. It runs these steps, from the inside out:
         - unicodedata.normalize("NFKC", value) converts look-alike characters to a standard form. For example, full-width Ａ becomes A, ﬁ becomes fi, and a non-breaking space becomes a normal space.
         - re.sub(r's+', " ", ...) collapses any run of whitespace (spaces, tabs, newlines) into a single space.

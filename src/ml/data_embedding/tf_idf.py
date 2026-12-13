@@ -16,7 +16,7 @@ class TF_IDF(DataEmbedding):
     It combines:
     - TF — term frequency: how often a word appears in that article.
     - IDF — inverse document frequency: how uncommon the word is across training articles.
-    A word gets more weight when it appears frequently in one article but in relatively few others. 
+    A word gets more weight when it appears frequently in one article but in relatively few others.
     For example, “the” usually has lower IDF than “referendum.”
     The resulting article vectors are normalized to reduce the effect of article length.
     """
